@@ -6,7 +6,7 @@ AP3 光照与纹理场景。原生 **WebGL 2.0 + JavaScript + GLSL ES 3.00**，�
 
 解压后双击 `启动项目.cmd`（需要 Python 3），或在项目目录执行 `python start.py`；也可使用 VS Code Live Server。不要直接用 `file://` 双击 HTML，模块与图片加载需要 HTTP。所有位图都在本地，无外部 CDN、字体或模型依赖。
 
-在线地址：<https://ap3-light-atelier.diandian417.chatgpt.site>。发布状态以交付说明为准。
+在线地址：<https://diandian060417-pixel.github.io/AP3/>。发布状态以交付说明为准。
 
 提交材料：源码 ZIP、本 README、`screenshots/` 的四种光照截图及其他效果图、在线演示网址。`答辩提纲.md` 用于现场演示准备。按课程要求自行填写姓名、学号、班级及工具使用声明。
 
