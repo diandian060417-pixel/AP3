@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>光影之间 · LIGHT ATELIER</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="scene" aria-label="可拖动旋转、滚轮缩放并点击选择展品的三维展厅"></canvas>
+<header><a href="#" id="home"><b>◒</b><span>光影之间<small>LIGHT ATELIER / 03</small></span></a><span class="header-note">交互式材质实验室 <i></i> WEBGL 2.0</span><button id="guide">操作指南 ↗</button></header>
+<section class="intro"><div class="eyebrow">A STUDY OF LIGHT & MATTER</div><h1>让光，塑造质感。</h1><p>漫反射、镜面与阴影，在这里相遇。<br>点击一件展品，探索它的材质。</p><div class="legend"><span>01 / 铜</span><span>02 / 镜面</span><span>03 / 釉面</span></div></section>
+<aside id="panel"><div class="panel-heading"><span>实验控制台</span><button id="collapse">−</button></div><div class="panel-content">
+<div class="tabrow"><button class="active" data-tab="material">材质</button><button data-tab="lighting">光照</button><button data-tab="shadow">阴影</button></div>
+<section data-pane="material"><div class="label">当前展品 <span id="selected-id">OBJECT 05</span></div><select id="object-select" aria-label="选择场景物体"></select><p class="hint">也可点击三维物体拾取，金色轮廓表示选中。</p>
+<label class="row">漫反射颜色<input id="color" type="color"></label>
+<label class="range-label">镜面强度 <output id="specular-out"></output></label><input id="specular" type="range" min="0" max="1.5" step=".01">
+<label class="range-label">高光指数 <output id="shininess-out"></output></label><input id="shininess" type="range" min="2" max="256" step="1">
+<label class="range-label">环境反射 <output id="reflect-out"></output></label><input id="reflect" type="range" min="0" max="1" step=".01">
+<label class="range-label">不透明度 <output id="alpha-out"></output></label><input id="alpha" type="range" min=".12" max="1" step=".01">
+<div class="divider"></div><label class="row">法线贴图 <input id="normal" type="checkbox" checked></label><label class="range-label">凹凸强度 <output id="normalStrength-out">1.00</output></label><input id="normalStrength" type="range" min="0" max="3" step=".05" value="1"><button id="normal-focus" class="wide">观察凹凸样板 ↗</button></section>
+<section data-pane="lighting" hidden><div class="label">Phong 三分量独立开关</div><label class="row">环境 Ambient<input id="ambientOn" type="checkbox" checked></label><label class="row">漫反射 Diffuse<input id="diffuseOn" type="checkbox" checked></label><label class="row">镜面 Specular<input id="specularOn" type="checkbox" checked></label><div class="preset-row"><button data-preset="ambient">仅环境</button><button data-preset="diffuse">仅漫反射</button><button data-preset="specular">仅镜面</button><button data-preset="all">全开</button></div>
+<label class="range-label">环境光强度 <output id="ambient-out">0.24</output></label><input id="ambient" type="range" min="0" max="1" step=".01" value=".24">
+<label class="range-label">方向光强度 <output id="directional-out">1.35</output></label><input id="directional" type="range" min="0" max="4" step=".05" value="1.35">
+<label class="range-label">点光源强度 <output id="point-out">3.00</output></label><input id="point" type="range" min="0" max="8" step=".1" value="3"><label class="row">点光源环绕<input id="animate" type="checkbox"></label><p class="hint">暖色方向光 + 冷色点光源，分别计算漫反射与高光。空格暂停光源运动。</p></section>
+<section data-pane="shadow" hidden><label class="row">阴影贴图<input id="shadows" type="checkbox" checked></label><div class="label">深度纹理分辨率</div><select id="shadowSize"><option>512</option><option>1024</option><option selected>2048</option></select>
+<label class="range-label">相机半宽 / 半高 <output id="extent-out">10.00</output></label><input id="extent" type="range" min="4" max="18" step=".25" value="10">
+<label class="range-label">近平面 <output id="near-out">1.00</output></label><input id="near" type="range" min=".1" max="8" step=".1" value="1">
+<label class="range-label">远平面 <output id="far-out">32.00</output></label><input id="far" type="range" min="16" max="60" step="1" value="32">
+<label class="range-label">深度偏移 Bias <output id="bias-out">0.0020</output></label><input id="bias" type="range" min="0" max=".025" step=".00025" value=".002"><p class="hint">低分辨率可观察锯齿；偏移过大出现悬浮／漏光，过小出现自阴影条纹。使用 3×3 PCF 柔化边缘。</p></section>
+<div class="divider"></div><label class="row">Phong / Blinn 并排对比<input id="compare" type="checkbox"></label><label class="row">单视图使用 Blinn–Phong<input id="blinn" type="checkbox"></label><button id="reset" class="wide">↺ 重置实验</button></div></aside>
+<div id="compare-labels" hidden><span>PHONG <small>反射向量 · R · V</small></span><span>BLINN–PHONG <small>半程向量 · N · H</small></span></div>
+<footer><span><i></i> <span id="status">准备中</span></span><nav><button id="view-all" class="active">展厅总览</button><button id="view-metal">镜面反射</button><button id="view-relief">法线细节</button><button id="view-glass">透明材质</button></nav><span id="fps">WEBGL 2.0</span></footer><div class="bottom-hint">拖动旋转 · 滚轮缩放 · 点击拾取 · <kbd>R</kbd> 重置 · <kbd>Space</kbd> 光源暂停</div>
+<dialog id="help"><button id="close-help">×</button><div class="eyebrow">LIGHT ATELIER / INTERACTION GUIDE</div><h2>从一束光，读懂材质。</h2><p>拖动空白区域旋转相机，滚轮缩放。轻点物体后，右侧面板会切换到它独立的材质参数。</p><p>「光照」页提供三分量开关与四种预设；「阴影」页可修改深度贴图和光源相机。底部入口提供重点观察视角。</p><p>打开并排对比，在同一构图、光源和材质下比较 Phong 与 Blinn–Phong。法线贴图在背景左侧的金色样板上展示。透明球使用混合近似，不模拟物理折射。</p><small>原生 WebGL 2.0 · 手写 GLSL ES 3.00 · AP3 必做 + E1 / E2 / E3</small></dialog>
+<div id="loading">正在布置光影展厅…</div><script src="Common/MV.js"></script><script type="module" src="js/main.js"></script></body></html>
